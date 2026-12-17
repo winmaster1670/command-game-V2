@@ -9,7 +9,7 @@ from events import check_event_stats
 # IDEAS
 # dungoen (later)
 # add factions / clans that you can join or agitate 
-# a pluge has struck the lands summoned by an evil entetiy, kill him  (maybe?)
+# a plauge has struck the lands summoned by an evil entetiy, kill him  (maybe?)
 
 
 
@@ -17,7 +17,7 @@ from events import check_event_stats
 #CRAFTING ======================
 
 # add crafting matierals, can be bought from shops 
-# make it so you can find crafting matrerials while exploring like wood the the forest (soon) <============================
+# make it so you can find crafting matrerials while exploring like wood in the forest (soon) <============================
 # instead of having a defferent item for each combo of woon and metal and adhesive types make different tiers of each crafting material eg:slime is a tier 1 adhisive  (i dont know how im gonna do this tier thing python dictonaries only allow 1 variable per key)
 # metal tier will affect aromor / damage stat adhisive teir will affect durability and wood wont be used of armor and will affect accuracy                             (i dont know how im gonna do this tier thing python dictonaries only allow 1 variable per key)
 # add afexes from apotheosis and afex dust from grinding down afex items to put afexes of other items
@@ -52,7 +52,7 @@ def show_instructions():
     print("[cyan]------ Welcome to my Command RPG ------[/cyan]")
     print(
         "[blue]common commands are:[/blue] [yellow]explore, goto, bag, stats, effects, attack, run, help[/yellow] and [yellow]quit[/yellow]"
-        "\n for a list of [blue]all comands[/blue] type: [yellow]'help commands'[/yellow] for help on a spesific topic type: [yellow]'help (topic)'[/yellow]"
+        "\n for a list of [blue]all commands[/blue] type: [yellow]'help commands'[/yellow] for help on a specific topic type: [yellow]'help (topic)'[/yellow]"
     )
 
 
@@ -333,24 +333,24 @@ def game_loop():
 
 
                         elif event_chance == 2: 
-                            rarity = random.choice((1, 2, 3), weights = [3, 2, 1])
+                            rarity = random.choices((1, 2, 3), weights = [3, 2, 1], k=1)[0]
                             print(f"[bright_green]DEBUG:[/bright_green] rarity = {rarity}")
                             if current_room == "forest":
                                 times_explored_forest += 1
                                 event = random.choice(forest_events)
-                                ev_rarity = check_events_stats(f"{event}", "rarity")
+                                ev_rarity = check_event_stats(f"{event}", "rarity")
                                 while ev_rarity != rarity:
                                     event = random.choice(forest_events)
-                                    ev_rarity = check_events_stats(f"{event}", "rarity")
+                                    ev_rarity = check_event_stats(f"{event}", "rarity")
                                 
                             if current_room == "small_town":
                                 times_explored_small_town += 1
-                                #event = random.choice(small_town_events) these dont exist yet
+                                #event = random.choice(small_town_events) these dont exist yet ======================
                                 event = random.choice(forest_events)
-                                ev_rarity = check_events_stats(f"{event}", "rarity")
+                                ev_rarity = check_event_stats(f"{event}", "rarity")
                                 while ev_rarity != rarity:
                                     event = random.choice(forest_events)
-                                    ev_rarity = check_events_stats(f"{event}", "rarity")
+                                    ev_rarity = check_event_stats(f"{event}", "rarity")
 
                             ev_item = check_event_stats(f"{event}", "item")
                             ev_desc = check_event_stats(f"{event}", "desc")
@@ -417,7 +417,7 @@ def game_loop():
                 print("you are unable to make this action it may be because you inventory is exeded its max check previous messeges")
 
         elif action == "goto":
-            if inventory_full == False:
+            if inventory_full == True:
                 if attacked == False:
                     if len(command) >= 2:
                         direction = command[1]
@@ -439,7 +439,7 @@ def game_loop():
     
 
         elif action == "attack":
-            if inventory_full == False:
+            if inventory_full == True:
                 if attacked == True:
                     if attack_turn == "player":
                         what = list(effects.keys())
@@ -831,18 +831,25 @@ def game_loop():
         elif action == "drop":
             if len(command) > 1:
                 what = command[1]
-                if len(command)[2]:
-                    amount = command[2]
-                else:
+                try:
+                    global amount
+                    if len(command) >= 2:
+                        amount = int(command[2])
+                    else:
+                        amount = 1
+                except:
                     amount = 1
-                if what in inventory >= amount:
-                    inventory[f"{what}"] -= amount
-                    inventory_used -= amount
-                    print(f"you dropped {amount} {what}(s)")
-                    if inventory_used <= max_inventory:
-                        inventory_full = True
+                if what in inventory:
+                    if inventory[f"{what}"] >= amount:
+                        inventory[f"{what}"] -= amount
+                        inventory_used -= amount
+                        print(f"you dropped {amount} {what}(s)")
+                        if inventory_used <= max_inventory:
+                            inventory_full = True
+                    else:
+                        print(f"you do not have enough {what}")
                 else:
-                    print(f"you do not have enough {what}")
+                    print(f"you do not have {what}")
             else:
                 print("drop what")
 
