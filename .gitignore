@@ -1,0 +1,15 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# PyInstaller build output
+build/
+dist/
+
+# PyCharm settings
+.idea/
+
+# Virtual environments
+.venv/
+venv/
