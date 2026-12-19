@@ -4,6 +4,7 @@ from enemy_stats import check_enemy_stats
 from item_stats import check_item_stats
 from house_upgrades import check_house_upgrade
 from events import check_event_stats
+from converation_data import check_conversation_stats
 
 
 # IDEAS
@@ -70,6 +71,8 @@ def game_loop():
     damage_type = check_item_stats(f"{weapon}", "damage type")
     add_damage = 0
     add_accuracy = 0
+
+    in_conversation = False
     
     gold = 10
     attacked = False
@@ -130,6 +133,7 @@ def game_loop():
     small_town_enemies = ("bandit", "drunk_man", "thief")
 
     forest_events = ("bow_string", "apple", "boar", "birch_wood")
+    small_town_events = ("bread", "window_washing")
     
     temp_count = 0
     temp_count2 = 0
@@ -298,6 +302,8 @@ def game_loop():
             print(f"{effects}")
 
         elif action == "explore":
+            if in_conversation == True:
+                print("you can not make this action while in a conversation")
             if inventory_full == True:
                 if attacked == False:
                     if explorable == False:
@@ -314,7 +320,7 @@ def game_loop():
                             caught = random.randint(1, 2) #1 = attacked, 2 not attacked
                         else:
                             caught = 2
-                        
+
                         if caught == 1:
                             attack_turn = "player"
 
@@ -334,7 +340,7 @@ def game_loop():
                             attacked = True
 
 
-                        elif event_chance == 2: 
+                        elif event_chance == 2:
                             rarity = random.choices((1, 2, 3), weights = [3, 2, 1], k=1)[0]
                             #print(f"[bright_green]DEBUG:[/bright_green] rarity = {rarity}")
 
@@ -345,40 +351,49 @@ def game_loop():
                                 while ev_rarity != rarity:
                                     event = random.choice(forest_events)
                                     ev_rarity = check_event_stats(f"{event}", "rarity")
-                                
+
                             if current_room == "small_town":
                                 times_explored_small_town += 1
-                                #event = random.choice(small_town_events) these dont exist yet ======================
-                                event = random.choice(forest_events)
+                                event = random.choice(small_town_events) #these dont exist yet. They do now :)
                                 ev_rarity = check_event_stats(f"{event}", "rarity")
                                 while ev_rarity != rarity:
                                     event = random.choice(forest_events)
                                     ev_rarity = check_event_stats(f"{event}", "rarity")
 
                             ev_item = check_event_stats(f"{event}", "item")
+                            ev_amount = check_event_stats(f"{event}", "amount")
                             ev_desc = check_event_stats(f"{event}", "desc")
+                            ev_conversation = check_event_stats(f"{event}", "choice")
+                            if ev_conversation == None:
+                                pass
+                            else:
+                            #    in_conversation = True
+                            pass
+
 
                             if ev_item == None:
                                 pass
+                            elif ev_item == "gold":
+                                gold += ev_amount
                             else:
                                 if ev_item in inventory:
-                                    inventory[f"{ev_item}"] += 1
-                                    inventory_used += 1
+                                    inventory[f"{ev_item}"] += ev_amount
+                                    inventory_used += ev_amount
                                 else:
-                                    inventory[f"{ev_item}"] = 1
-                                    inventory_used += 1
-                            
+                                    inventory[f"{ev_item}"] = ev_amount
+                                    inventory_used += ev_amount
+
                             print(f"{ev_desc}")
 
                         elif event_chance == 1:
                             if current_room == "forest":
                                 times_explored_forest += 1
                                 gold_found = random.randint(1, 4)
-                                
+
                             if current_room == "small_town" or current_room == "town_center":
                                 times_explored_small_town += 1
                                 gold_found = random.randint(2, 5)
-                                
+
                             gold += gold_found
                             print(f"you found {gold_found} gold, you now have {gold} gold")
 
@@ -398,7 +413,7 @@ def game_loop():
                                         print("[magenta]you find the town_center while exploring the town![/magenta]")
                                         print("you can go to the town_center by typing [yellow](goto town_center)[/yellow]")
                                         print(f"you can now travel to these areas {unlocked_areas}")
-                            
+
                             if current_room == "town_center":
                                 if shops_found == False:
                                     if attacked == False:
@@ -415,7 +430,7 @@ def game_loop():
                                         shops_found = True
                 else:
                     print("you can not explore while under attack")
-                    
+
             else:
                 print("you are unable to make this action it may be because you inventory is exceeded its max check previous messages")
 
@@ -1064,7 +1079,7 @@ def game_loop():
 
                 elif what == "give":
                     what2 = command[2]
-                    print(f"adding 1 {what2} to inventory")
+                    print(f"DEBUG adding 1 {what2} to inventory")
                     if what2 in inventory:
                         inventory[f"{what2}"] += 1
                     else:
@@ -1073,7 +1088,10 @@ def game_loop():
 
                 elif what == "storage":
                     house_storage_max = 9999
-                    print("house_storage_max has been set to 9999")
+                    print("DEBUG house_storage_max has been set to 9999")
+                elif what == "conversation":
+                    in_conversation = True
+                    print("DEBUG you have entered a conversation")
 
                 else:
                     print("what debug command")
@@ -1204,10 +1222,17 @@ def game_loop():
         if "house" in house_upgrades_owned:
             house_storage_max = 25
 
-        
+
+        #conversation handling
+        if in_conversation == True:
+            cd_options = check_conversation_stats(f"{ev_conversation}", "options")
+            cd_open_text = check_conversation_stats(f"{ev_conversation}", "open_text")
+
             
 
-
+        if "fist" in inventory:
+            inventory.pop("fist")
+            inventory_used -= 1
 
 if __name__ == "__main__":
     show_instructions()
