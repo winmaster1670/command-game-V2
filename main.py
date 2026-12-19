@@ -540,9 +540,9 @@ def game_loop():
                 if len(command) >= 2:
                     what = command[1]
                     if what in skills:
-                        what = list(effects.keys())
+                        effect_to_proc = list(effects.keys())
                         for str in what:
-                            what2 = what[temp_count]
+                            what2 = effect_to_proc[temp_count]
                             effects[f"{what2}"] -= 1
                             temp_count += 1
                         if what != "pickpocket":
