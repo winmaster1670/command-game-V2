@@ -1,0 +1,43 @@
+
+
+don't mind the hashtags this was copied from my Python file and in Python you have to put hashtags before notes
+
+please don't suggest any ideas that are already in this file
+
+
+# IDEAS
+# dungeon (later)
+# add factions / clans that you can join or agitate
+# a plague has struck the lands summoned by an evil entity, kill him  (maybe?)
+
+
+
+
+#CRAFTING ======================
+
+# add crafting materials, can be bought from shops
+# make it so you can find crafting materials while exploring like wood in the forest (soon) <============================
+# instead of having a different item for each combo of wood and metal and adhesive types make different tiers of each crafting material eg:slime is a tier 1 adhesive  (I don't know how I'm gonna do this tier thing python dictionaries only allow 1 variable per key)
+# metal tier will affect armor / damage stat adhesive tier will affect durability and wood won't be used of armor and will affect accuracy                             (I don't know how I'm gonna do this tier thing python dictionaries only allow 1 variable per key)
+# add afexes from apotheosis and afex dust from grinding down afex items to put afexes of other items
+
+
+#SKILLS AND ABILITIES ==========
+# each skill will have its own skill "line" and every 20 levels you'll get a stat increase or ability like from idle wizard's attributes
+# knowledge tree , resipy unlocks , knowledge stat , blueprint finding /buying
+
+
+#SHOPS AND BUYING STUFF ========
+# make it so you can sell stuff to the shop
+# add a shop that stock will randomize every x amount of turns
+# add item rarity for shop and maybe item drops like enemy or chest or dungeon loot
+# buy apples and bread from shop $15 for apple $20 for bread
+
+
+# QUESTS =======================
+# add town center with a notice board for quests from various npc's with quest difficulties so you don't get quest that are too hard
+# every 5 turn have a chance to add a quest to the quest board
+
+
+#SORT YOUR IDEAS.
+#I did stop yelling
