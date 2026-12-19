@@ -22,7 +22,7 @@ def check_event_stats(looking, stat):
         if stat == "item":
             return None
         if stat == "desc":
-            return " you were peacfully enjoying the scenery when you hear brushes rustling you draw your weapon then you realise it's just a dumb boar"
+            return " you were peacefully enjoying the scenery when you hear brushes rustling you draw your weapon then you realise it's just a dumb boar"
         if stat == "rarity":
             return 1
 

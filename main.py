@@ -7,44 +7,46 @@ from events import check_event_stats
 
 
 # IDEAS
-# dungoen (later)
+# dungeon (later)
 # add factions / clans that you can join or agitate 
-# a plauge has struck the lands summoned by an evil entetiy, kill him  (maybe?)
+# a plague has struck the lands summoned by an evil entity, kill him  (maybe?)
 
 
 
 
 #CRAFTING ======================
 
-# add crafting matierals, can be bought from shops 
-# make it so you can find crafting matrerials while exploring like wood in the forest (soon) <============================
-# instead of having a defferent item for each combo of woon and metal and adhesive types make different tiers of each crafting material eg:slime is a tier 1 adhisive  (i dont know how im gonna do this tier thing python dictonaries only allow 1 variable per key)
-# metal tier will affect aromor / damage stat adhisive teir will affect durability and wood wont be used of armor and will affect accuracy                             (i dont know how im gonna do this tier thing python dictonaries only allow 1 variable per key)
+# add crafting materials, can be bought from shops
+# make it so you can find crafting materials while exploring like wood in the forest (soon) <============================
+# instead of having a different item for each combo of wood and metal and adhesive types make different tiers of each crafting material eg:slime is a tier 1 adhesive  (I don't know how I'm gonna do this tier thing python dictionaries only allow 1 variable per key)
+# metal tier will affect armor / damage stat adhesive tier will affect durability and wood won't be used of armor and will affect accuracy                             (I don't know how I'm gonna do this tier thing python dictionaries only allow 1 variable per key)
 # add afexes from apotheosis and afex dust from grinding down afex items to put afexes of other items
 
 
 #SKILLS AND ABILITIES ==========
-# each skill will have its own skill "line" and every 20 levels youll get a stat increace or ability like from idle wizard's atributes
-# knowalge tree , resipy unlocks , knowlage stat , blueprint finding /buying 
+# each skill will have its own skill "line" and every 20 levels you'll get a stat increase or ability like from idle wizard's attributes
+# knowledge tree , resipy unlocks , knowledge stat , blueprint finding /buying
 
 
 #SHOPS AND BUYING STUFF ========
 # make it so you can sell stuff to the shop
 # add a shop that stock will randomize every x amount of turns
-# add item rarity for shop and maybe item drops like enemy or chest or dungoen loot
+# add item rarity for shop and maybe item drops like enemy or chest or dungeon loot
 # buy apples and bread from shop $15 for apple $20 for bread 
 
 
 # QUESTS =======================
-# add town center with a notice board for quests from various nps's with quest difficulties so you dont get quest that are too hard
+# add town center with a notice board for quests from various npc's with quest difficulties so you don't get quest that are too hard
 # every 5 turn have a chance to add a quest to the quest board
 
 
-#SORT YOUR IDEAS. I did stop yelling
-
+#SORT YOUR IDEAS.
+#I did stop yelling
 
 #=========================================================================
+#=========================================================================
 #============ REMEMBER pyinstaller --onefile --clean main.py =============
+#=========================================================================
 #=========================================================================
 
 
@@ -82,7 +84,7 @@ def game_loop():
     pickpocket_cooldown = 0
     rage_cooldown = 0
     rage_timer = 0
-    avalable_skills = ["pickpocket", "rage"]
+    available_skills = ["pickpocket", "rage"]
     
     eat_cooldown = 0
     
@@ -109,7 +111,7 @@ def game_loop():
     inventory_used = 3
     charm_effects = {}
     charms = {}
-    charms_equiped = 0
+    charms_equipped = 0
     max_charms = 3
     inventory = {
         "apple": 3,
@@ -125,7 +127,7 @@ def game_loop():
     backpack_applied = False
     
     forest_enemies = ("slime", "goblin", "rabbit")
-    small_town_enemies = ("bandit", "drunkman", "thief")
+    small_town_enemies = ("bandit", "drunk_man", "thief")
 
     forest_events = ("bow_string", "apple", "boar", "birch_wood")
     
@@ -173,18 +175,18 @@ def game_loop():
             elif what == "combat" or what == "attacking" or what == "attack" or what == "fight" or what == "fighting":
                 print(
                       "when exploring you may be [red]attacked[/red] by a creature or person you can either [blue]attack them or run[/blue]"
-                      "\n when attacking you roll a random number between 1 - 10 you must roll [blue]BELOW you accuacy stat[blue] so the higher you accuracy the higher the chances of hitting"
-                      "\n if you hit you attack you will deal damage depening on your weapon and apply any debufs you weapon may inflict"
+                      "\n when attacking you roll a random number between 1 - 10 you must roll [blue]BELOW you accuracy stat[blue] so the higher you accuracy the higher the chances of hitting"
+                      "\n if you hit you attack you will deal damage depending on your weapon and apply any debuffs you weapon may inflict"
                       "\n but you are not hitting a punching bag the enemy will attack back, like you it too will roll a number between 1 - 10 and must roll below it's accuracy stat"
-                      "\n if they hit you will take damage depending on the enemy and receive any debufs the enemy may inflict"
-                      "\n you can find, buy or craft new weapons some of which may have afexes [yellow](type help afexes for more info)[/yellow] to increese you chances of survival"
+                      "\n if they hit you will take damage depending on the enemy and receive any debuffs the enemy may inflict"
+                      "\n you can find, buy or craft new weapons some of which may have afexes [yellow](type help afexes for more info)[/yellow] to increase you chances of survival"
                       )
                 
             elif what == "explore" or what == "exploring":
                 print(
                     " you can explore many areas in the game the first of which is the forest the one you spawn in."
                     "\n while exploring you my find gold or even [blue]special events[/blue]"
-                    "\n but bewhere you may be [red]attacked by enemies![/red]"
+                    "\n but beware you may be [red]attacked by enemies![/red]"
                     "\n the enemies you can be attacked by [blue]differ depending on the area[/blue]."
                     "\n sometimes once you explore one area enough you may [blue]find new areas to explore[/blue]"
                     "\n there are some ares you [blue]can not explore[/blue] however, these include the shop the carpenter the blacksmith and your house"
@@ -192,10 +194,10 @@ def game_loop():
 
             elif what == "afex" or what == "afexes":
                 print(
-                    " afex are [blue]random modifiers[/blue] that can be applied on weapons and armor, there are 4 teirs of afexs from most common to rarest they are: [grey]common[/grey] [green]uncommon[/green] [pruple]rare[/purple] [red]mythical[/red]"
+                    " afex are [blue]random modifiers[/blue] that can be applied on weapons and armor, there are 4 tiers of afexes from most common to rarest they are: [grey]common[/grey] [green]uncommon[/green] [pruple]rare[/purple] [red]mythical[/red]"
                     "\n the most common way to get afex items is [blue]random enemy drops[/blue] but you can also [blue]apply afexes to existing item at the afex-anvil[/blue] [yellow](type help anvil for more info)[/yellow]"
                     "\n this needs [blue]afex dust[/blue] from the item grinder [yellow](type help grinder for more info)[/yellow]"
-                    "\n [yellow](type help afex-list for a list of all avalable afexes)[/yellow]"
+                    "\n [yellow](type help afex-list for a list of all available afexes)[/yellow]"
                     "\n [red]THESE ARE NOT IN THE GAME YET[/red]"
                 )
 
@@ -203,10 +205,10 @@ def game_loop():
                 print(
                     " there are [blue]2 types of anvil[/blue] both of which are in the basement of your house once you unlock them"
                     "\n the anvil which is used for [blue]crafting weapons, armor and items[/blue] and the afex-anvil used to [blue]apply afexes to items and armor[/blue]"
-                    "\n to craft things on the anvil you will need [blue]crafting resorces[/blue] these can be aquired in a few ways the most consistant is to [blue]buy them from stores[/blue] in the town or [blue]grinding down items[/blue] at the item grinder [yellow](type help grinder for more info)[/yellow] but you can also find them [blue]randomly when exploring some areas[/blue] [yellow](type help exploring for more info)[/yellow]"
+                    "\n to craft things on the anvil you will need [blue]crafting resources[/blue] these can be aquired in a few ways the most consistant is to [blue]buy them from stores[/blue] in the town or [blue]grinding down items[/blue] at the item grinder [yellow](type help grinder for more info)[/yellow] but you can also find them [blue]randomly when exploring some areas[/blue] [yellow](type help exploring for more info)[/yellow]"
                     "\n to apply afexes of the afex anvil you will need [blue]afex dust[/blue] you can get this by grinding down afex items at the [blue]item grinder[/blue] [yellow](type help grinder for more info)[/yellow]"
-                    "\n you will need the [blue]correct teir[/blue] of afex dust to apply that tier of afex and some afexes will take [blue]multiple afex dusts[/blue]"
-                    "\n unlike many other house upgardes the anvil and afex-anvil are not bought from the carpenter you will have to buy the anvil and unfinished-afex-anvil from the blacksmith you will have to enchant the unfinished-afex-anvil with 5 [grey]common afex-dust[/grey] 3 [green]uncommon afex-dust[/green] and 1 [purple]rare afex-dust[/purple]"
+                    "\n you will need the [blue]correct tier[/blue] of afex dust to apply that tier of afex and some afexes will take [blue]multiple afex dusts[/blue]"
+                    "\n unlike many other house upgrades the anvil and afex-anvil are not bought from the carpenter you will have to buy the anvil and unfinished-afex-anvil from the blacksmith you will have to enchant the unfinished-afex-anvil with 5 [grey]common afex-dust[/grey] 3 [green]uncommon afex-dust[/green] and 1 [purple]rare afex-dust[/purple]"
                     "\n [red]NOT IN THE GAME YET[/red]"
                 )
 
@@ -215,15 +217,15 @@ def game_loop():
                     " the item grinder or grinder for short is a way to turn [blue]items into crafting materials[/blue] and [blue]afex items into afex dust[/blue]"
                     "\n when grinding down items you will get [blue]1/3 of the materials[/blue] used to craft it"
                     "\n when grinding down afex items you will get [blue]none of the materials[/blue] use to craft it but you will get afex dust used to apply afexes to weapons and armor [yellow](type help afex-anvil for more info)[/yellow]"
-                    "\n unlike many other house upgardes the grinder is not bought at the carpenter you will have to make it yourself at the anvil [yellow](type help anvil for more info)[/yellow]"
+                    "\n unlike many other house upgrades the grinder is not bought at the carpenter you will have to make it yourself at the anvil [yellow](type help anvil for more info)[/yellow]"
                     "\n [red]NOT IN THE GAME YET[/red]"
                 )
             
             elif what == "forge":
                 print(
-                    " the forge is a crafting staton in the basment of you house once you unlock it but if you dont have it unlokced you can goto the blacksmith in town to forge thing for at [italic]competative[/italic] prices"
+                    " the forge is a crafting station in the basement of you house once you unlock it but if you dont have it unlocked you can goto the blacksmith in town to forge thing for at [italic]competitive[/italic] prices"
                     "\n it is used to turn ores into bars and bars into heated bars which are used on the anvil to craft weapons and armor [yellow](type help anvil for more info)[/yellow]"
-                    "\n unlike many other house upgardes the forge in not bought at the carpenter you will have to buy it at the blacksmith"
+                    "\n unlike many other house upgrades the forge in not bought at the carpenter you will have to buy it at the blacksmith"
                     "\n [red]THIS IS NOT IN THE GAME YET[/red]"
                 )
 
@@ -231,9 +233,9 @@ def game_loop():
                 print(
                     " commands are what you type into the terminal / input box next to the > symbol."
                     "\n to execute commands hit enter."
-                    "\n all avalable commands are as follows in no particular order:"
+                    "\n all available commands are as follows in no particular order:"
                     "\n [green]quit:[/green] (closes the game)"
-                    "\n [green]help:[/green] (displayes help menu type another topic after it to get more info on that topic)"
+                    "\n [green]help:[/green] (displays help menu type another topic after it to get more info on that topic)"
                     "\n [green]bag:[/green] (shows what you have in you inventory you can type bag desc (item name) to see the description of an item)"
                     "\n [green]effects:[/green] (shows the status effects you are under)"
                     "\n [green]explore:[/green] (explores the current area)"
@@ -244,13 +246,13 @@ def game_loop():
                     "\n [green]skill:[/green] (uses an active ability you have unlocked type the skill you want to use [yellow]eg: skill rage[/yellow])"
                     "\n [green]skillshelp:[/green] (displays help about the unlockable skills [red]WILL BE REMOVED SOON[/red] )" #port skillshelp command into the help command
                     "\n [green]pointhelp:[/green] (displays help about what you can spend skill points on [red]WILL BE REMOVED SOON[/red])" #port pointhelp command into the help command
-                    "\n [green]spendpoints:[/green] (allowes you to buy upgrades with your skill points type the upgarde you want to buy for skills you must add the word skill eg: spendpoints damage / spendpoints skill rage [red]SOON TO BE REWORKED[/red])" #rework spendpoints to accomadate unlockable skills and make a different command for skills and stats
-                    "\n [green]equip:[/green] (changes your equipted weapon or charms you must type the type of item you're equiping eg: equip weapon sword / equip charm backpack)"
+                    "\n [green]spendpoints:[/green] (allows you to buy upgrades with your skill points type the upgrade you want to buy for skills you must add the word skill eg: spendpoints damage / spendpoints skill rage [red]SOON TO BE REWORKED[/red])" #rework spendpoints to accommodate unlockable skills and make a different command for skills and stats
+                    "\n [green]equip:[/green] (changes your equipped weapon or charms you must type the type of item you're equipping eg: equip weapon sword / equip charm backpack)"
                     "\n [green]buy:[/green] (buys a item from the shop or a house upgrade from the carpenter)"
                     "\n [green]drop:[/green] (allows you to drop items, this in one of the few command you can use while you have a full inventory, you can drop multiple of the same item py typing a number after the item [yellow]eg: drop apple 3[/yellow] [red]but[/red] once you drop an item you cannot pick it up it will be [red]permenently deleted[/red])"
                     "\n [green]house:[/green] (displays information about your house and house storage)"
                     "\n [green]deposit:[/green] (deposits items and gold into you house's storage it can only be used while in your house you must type what you are depositing then how much [yellow]eg: deposit item apple 2 / deposit gold 5[/yellow])"
-                    "\n [green]retrieve:[/green] (retrieves items or gold from your house's storage it can only be used while in your hosue you must type what your are retrieving then how mcuh [yellow]eg: retrieve item apple 2 / retrieve gold 5[/yellow])"
+                    "\n [green]retrieve:[/green] (retrieves items or gold from your house's storage it can only be used while in your house you must type what your are retrieving then how much [yellow]eg: retrieve item apple 2 / retrieve gold 5[/yellow])"
                     "\n [green]stats:[/green] (displays all of your stats)"
                 )
 
@@ -328,7 +330,7 @@ def game_loop():
                             e_accuracy = check_enemy_stats(f"{caught_by}", "accuracy")
                             e_loot_chance = check_enemy_stats(f"{caught_by}", "loot chance")
                             e_loot = check_enemy_stats(f"{caught_by}", "loot")
-                            print(f"[red]youve been attacked[/red] by a {caught_by}")
+                            print(f"[red]you've been attacked[/red] by a {caught_by}")
                             attacked = True
 
 
@@ -414,7 +416,7 @@ def game_loop():
                     print("you can not explore while under attack")
                     
             else:
-                print("you are unable to make this action it may be because you inventory is exeded its max check previous messeges")
+                print("you are unable to make this action it may be because you inventory is exceeded its max check previous messages")
 
         elif action == "goto":
             if inventory_full == True:
@@ -435,7 +437,7 @@ def game_loop():
                 else:
                     print("you can not leave while under attack")
             else:
-                print("you are unable to make this action it may be because you inventory is exeded its max check previous messeges")
+                print("you are unable to make this action it may be because you inventory is exceeded its max check previous messages")
     
 
         elif action == "attack":
@@ -465,7 +467,7 @@ def game_loop():
                 else:
                     print("you're not under attack")
             else:
-                print("you are unable to make this action it may be because you inventory is exeded its max check previous messeges")
+                print("you are unable to make this action it may be because you inventory is exceeded its max check previous messages")
 
         elif action == "run":
             if attacked == True:
@@ -479,7 +481,7 @@ def game_loop():
                         print(f"you were unable to run from the {caught_by}")
                         attack_turn = "enemy"
                     else:
-                        print(f"you succsefully run from the {caught_by}")
+                        print(f"you successfully run from the {caught_by}")
                         attacked = False
                         attack_turn = "player"
                 else:
@@ -559,12 +561,12 @@ def game_loop():
                                     pickpocket_cooldown = 3
                                     if seen == 1:
                                         print(
-                                            f"you pickpocketed the {caught_by} for {earn} gold you now have {gold} gold but you were caught"
+                                            f"you pick-pocketed the {caught_by} for {earn} gold you now have {gold} gold but you were caught"
                                         )
                                         attack_turn = "enemy"
                                     else:
                                         print(
-                                            f"you pickpocketed the {caught_by} for {earn} gold you now have {gold} gold you were not seen so you may make another action this turn"
+                                            f"you pick-pocketed the {caught_by} for {earn} gold you now have {gold} gold you were not seen so you may make another action this turn"
                                         )
 
                                 else:
@@ -593,11 +595,11 @@ def game_loop():
                 else:
                     print("what skill")
             else:
-                print("you are unable to make this action it may be because you inventory is exeded its max check previous messeges")
+                print("you are unable to make this action it may be because you inventory is exceeded its max check previous messages")
 
         elif action == "skillshelp":
             print(f"your unlocked skills are {skills}")
-            print(f"the skills you can unlock are {avalable_skills}")
+            print(f"the skills you can unlock are {available_skills}")
             if "pickpocket" in skills:
                 print("\n pickpocket--------------------------")
                 print(
@@ -609,7 +611,7 @@ def game_loop():
             if "rage" in skills:
                 print("\n rage--------------------------------")
                 print(
-                    "rage can be use in or out of combat it increaces you damage by 3 but lowers you accuracy by 2 for 5 turns the following action count as a turn: explore, attack, skill, run"
+                    "rage can be use in or out of combat it increases you damage by 3 but lowers you accuracy by 2 for 5 turns the following action count as a turn: explore, attack, skill, run"
                 )
                 print(
                     "it has a cooldown of 7 turns the following actions will lower the cooldown by 1: explore, attack, skill, run"
@@ -618,10 +620,10 @@ def game_loop():
 
         elif action == "pointhelp":
             print(
-                "you can spend your points on the following upgrades: 'heal' which will heal you to your current max health, 'health' which will increace your max health by 3, 'damage' which will increase you damage by 1"
+                "you can spend your points on the following upgrades: 'heal' which will heal you to your current max health, 'health' which will increase your max health by 3, 'damage' which will increase you damage by 1"
             )
             print(
-                f"you can also unlock new skills by typing 'spendpoints skill [skill]', the avalable skills are: {avalable_skills}"
+                f"you can also unlock new skills by typing 'spendpoints skill [skill]', the available skills are: {available_skills}"
             )
 
         elif action == "spendpoints":
@@ -667,12 +669,12 @@ def game_loop():
                             print("you already have that skill")
                     else:
                         print(
-                            "spend points on what, you can see the avalable upgrades by typing [yellow](pointshelp)[/yellow]"
+                            "spend points on what, you can see the available upgrades by typing [yellow](pointshelp)[/yellow]"
                         )
                 else:
                     print("you dont have any points")
             else:
-                print("you are unable to make this action it may be because you inventory is exeded its max check previous messeges")
+                print("you are unable to make this action it may be because you inventory is exceeded its max check previous messages")
 
         elif action == "equip":
             if len(command) > 2:
@@ -709,14 +711,14 @@ def game_loop():
                     if is_charm == "charm":
                         if what2 in inventory:
                             if f"{what2}" not in charms:
-                                if charms_equiped <= max_charms:
+                                if charms_equipped <= max_charms:
                                     charms[f"{what2}"] = 1
-                                    charms_equiped += 1
+                                    charms_equipped += 1
                                     inventory.pop(f"{what2}")
                                     inventory_used -= 1
-                                    print(f"you equip the {what2} charm you now have these charms equiped {charms}")
+                                    print(f"you equip the {what2} charm you now have these charms equipped {charms}")
                                 elif what3 == "none":
-                                    print("you have the max amout of charms equiped you can replace one by typing the one you want to equip followed be the one you want to replace")
+                                    print("you have the max amount of charms equipped you can replace one by typing the one you want to equip followed be the one you want to replace")
                                 else:
                                     if what3 in charms:
                                         if f"{what3}" in inventory:
@@ -727,7 +729,7 @@ def game_loop():
                                         inventory.pop(f"{what2}")
                                         print(f"you unequip {what3} and equip {what2} in its place")
                                     else:
-                                        print(f"you do not have a {what3} equiped")
+                                        print(f"you do not have a {what3} equipped")
                             else:
                                 print("you already have one of that charm equip")
                         else:
@@ -735,7 +737,7 @@ def game_loop():
                     else:
                         print("that is not a charm")
                 else:
-                    print("you can use this command to equip weaponns and charms")
+                    print("you can use this command to equip weapons and charms")
             else:
                 print("equip what?")
 
@@ -782,9 +784,9 @@ def game_loop():
                                         else:
                                             print("you can not afford that")
                                     else:
-                                        print(f"you do not have that unlocked, youll need to buy {h_need1} and {h_need2} first")
+                                        print(f"you do not have that unlocked, you'll need to buy {h_need1} and {h_need2} first")
                                 else:
-                                    print(f"you do not have that unlocked, youll need to buy {h_need1} and {h_need2} first")
+                                    print(f"you do not have that unlocked, you'll need to buy {h_need1} and {h_need2} first")
 
                                                             #     /=====================\
                                                             #    \/                     |
@@ -793,16 +795,16 @@ def game_loop():
                                     if what not in house_upgrades_owned:
                                         house_upgrades_owned += [f"{what}"]
                                         gold -= h_cost
-                                        if "house" not in unlocked_areas: #dosnt work? fixed it removed the []. nevermind. never-nevermind debug areas adds the house to unlocked areas. dumbass
+                                        if "house" not in unlocked_areas: #doesn't work? fixed it removed the []. never mind. never-never mind debug areas adds the house to unlocked areas. dumbass
                                             unlocked_areas += ["house"]
                                             print(f"[blue]you bought a house[/blue] you unlocked the house area you can go to it by typing [yellow](goto house)[/yellow]")
-                                            print("while in you house you can use the [yellow]'deposit'[/yellow] and [yellow]'retrive'[/yellow] commands to store and save gold and items on death")
+                                            print("while in you house you can use the [yellow]'deposit'[/yellow] and [yellow]'retrieve'[/yellow] commands to store and save gold and items on death")
                                     else:
                                         print("you already own that")
                                 else:
                                     print("you can not afford that")
                             else:
-                                print(f"you do not have that unlocked, youll need to buy {h_need} first")
+                                print(f"you do not have that unlocked, you'll need to buy {h_need} first")
                         else:
                             print("you can not buy that upgrade in the carpenter")
 
@@ -817,7 +819,7 @@ def game_loop():
                 else:
                     print("buy what? you can see whats for sale by typing [yellow]'shophelp'[yellow] [red]SOON TO BE REMOVED[/red]")
             else:
-                print("you are unable to make this action it may be because you inventory is exeded its max check previous messeges")
+                print("you are unable to make this action it may be because you inventory is exceeded its max check previous messages")
 
         elif action == "shophelp":
             if current_room == "shop":
@@ -860,7 +862,7 @@ def game_loop():
                   f"\n [green]house upgrades owned:[/green] {house_upgrades_owned},"
                   f"\n [green]house storage used:[/green] {house_storage_used},"
                   f"\n [green]house storage max:[/green] {house_storage_max},"
-                  f"\n [green]hosue storage:[/green] {house_storage}"
+                  f"\n [green]house storage:[/green] {house_storage}"
                   )
 
 
@@ -927,7 +929,7 @@ def game_loop():
                                             inventory[f"{item}"] = retrieve_amount
                                         inventory_used += retrieve_amount
                                         house_storage_used -= retrieve_amount
-                                        print(f"you retieve {retrieve_amount} {item}(s) from you storage you now have these item in your inventory: {inventory}")
+                                        print(f"you retrieve {retrieve_amount} {item}(s) from you storage you now have these item in your inventory: {inventory}")
                                     else:
                                         print("you do not have enough inventory space")
                                 else:
@@ -939,7 +941,7 @@ def game_loop():
                             if gold_amount >= gold_stored:
                                 gold += gold_amount
                                 gold_stored -= gold_amount
-                                print(f"you retrieve {gold_amount} from storgae you now have {gold}")
+                                print(f"you retrieve {gold_amount} from storage you now have {gold}")
                             else:
                                 print("you do not have enough gold in storage")
                         else:
@@ -973,10 +975,10 @@ def game_loop():
                 f"\n [green]level:[/green] {level},"
                 f"\n [green]points:[/green] {points},"
                 f"\n [green]skills:[/green] {skills},"
-                f"\n [green]avalable_skills:[/green] {avalable_skills},"
+                f"\n [green]available_skills:[/green] {available_skills},"
                 f"\n [green]inventory:[/green] {inventory},"
                 f"\n [green]effects:[/green] {effects},"
-                f"\n [green]charms_equiped:[/green] {charms_equiped},"
+                f"\n [green]charms_equipped:[/green] {charms_equipped},"
                 f"\n [green]house_level:[/green] {house_level},"
                 f"\n [green]house_material:[/green] {house_material},"
                 f"\n [green]house_upgrades_owned:[/green] {house_upgrades_owned},"
@@ -1041,7 +1043,7 @@ def game_loop():
                         e_accuracy = check_enemy_stats(f"{caught_by}", "accuracy")
                         e_loot_chance = check_enemy_stats(f"{caught_by}", "loot chance")
                         e_loot = check_enemy_stats(f"{caught_by}", "loot")  
-                        print(f"youve been attacked by a {caught_by}")
+                        print(f"you've been attacked by a {caught_by}")
                         attacked = True
 
                     elif current_room == "small_town":
@@ -1052,7 +1054,7 @@ def game_loop():
                         e_accuracy = check_enemy_stats(f"{caught_by}", "accuracy")
                         e_loot_chance = check_enemy_stats(f"{caught_by}", "loot chance")
                         e_loot = check_enemy_stats(f"{caught_by}", "loot")
-                        print(f"youve been attacked by a {caught_by}")
+                        print(f"you've been attacked by a {caught_by}")
                         attacked = True
 
                 elif what == "die":
@@ -1132,15 +1134,15 @@ def game_loop():
             xp -= xp_to_next
             points += 1
             if "pickpocket" in skills:
-                avalable_skills -= ["pickpocket"]
+                available_skills -= ["pickpocket"]
             print(
-                f"[blue]youve leveled up you are now level {level}, you have {points} point(s)[/blue]"
+                f"[blue]you've leveled up you are now level {level}, you have {points} point(s)[/blue]"
             )
             print(
-                "you can spend points by typing [yellow]'spendpoints health'[/yellow] or [yellow]'damage'[/yellow] if you would like to see the avalable upgrades type [yellow]'pointhelp'[/yellow] [red]SOON TO BE REMOVED[/red]"
+                "you can spend points by typing [yellow]'spendpoints health'[/yellow] or [yellow]'damage'[/yellow] if you would like to see the available upgrades type [yellow]'pointhelp'[/yellow] [red]SOON TO BE REMOVED[/red]"
             )
             print(
-                f"you can also unlock skills by typing [yellow]'spendpoints skill (skill)'[/yellow] the unlockable skills are: {avalable_skills}"
+                f"you can also unlock skills by typing [yellow]'spendpoints skill (skill)'[/yellow] the unlockable skills are: {available_skills}"
             )
 
         
@@ -1189,7 +1191,7 @@ def game_loop():
             
         if inventory_used >= (max_inventory + 1):
             inventory_full = False
-            print(f"[red]you have exeaded you max inventory of {max_inventory} you must drop somthing[/red]")
+            print(f"[red]you have exceeded you max inventory of {max_inventory} you must drop somthing[/red]")
             
             
             

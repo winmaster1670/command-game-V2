@@ -57,7 +57,7 @@ def check_enemy_stats(looking, stat):
         if stat == "loot":
             return "bandana"
             
-    if looking == "drunkman":
+    if looking == "drunk_man":
         if stat == "health":
             return 2
         if stat == "damage":

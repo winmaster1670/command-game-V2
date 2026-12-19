@@ -51,7 +51,7 @@ def check_item_stats(looking, stat):
         if stat == "equip":
             return False
         if stat == "desc":
-            return " its ale you can drink it, side effects include: confedence, dancing skills and getting kicked out of places \n it applies the 'drunk' effect increacing damage but lowering accuracy"
+            return " its ale you can drink it, side effects include: confidence, dancing skills and getting kicked out of places \n it applies the 'drunk' effect increasing damage but lowering accuracy"
             
             
     #WEAPONS====================
@@ -129,7 +129,7 @@ def check_item_stats(looking, stat):
         if stat == "equip":
             return False
         if stat == "desc":
-            return "this is slime, its slimy and sticky who wouldve guessed \n it is used as a teir 1 adhesive in crafting [yellow](type help crafting for more info)[/yellow]"
+            return "this is slime, its slimy and sticky who would've guessed \n it is used as a tier 1 adhesive in crafting [yellow](type help crafting for more info)[/yellow]"
 
     if looking == "copper_ore":
         if stat == "cost":
@@ -173,7 +173,7 @@ def check_item_stats(looking, stat):
         if stat == "charm effect":
             return list("luck", "add", 3)
         if stat == "desc":
-            return " its a rabbits foot, ITS SO FLUFFY \n it is used as a speacial item in crafting"
+            return " its a rabbits foot, ITS SO FLUFFY \n it is used as a special item in crafting"
         
     
     
@@ -191,4 +191,4 @@ def check_item_stats(looking, stat):
         if stat == "charm effect":
             return "max inventory +10"
         if stat == "desc":
-            return " its a backpack, who knows whats in it? actually you do \n its a charm that will increace you max inventory by 10"
+            return " its a backpack, who knows whats in it? actually you do \n its a charm that will increase you max inventory by 10"
