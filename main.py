@@ -537,7 +537,7 @@ def game_loop():
 
         elif action == "skill":
             if inventory_full == True:
-                if len(command) > 1:
+                if len(command) >= 2:
                     what = command[1]
                     if what in skills:
                         what = list(effects.keys())
