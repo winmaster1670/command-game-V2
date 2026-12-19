@@ -336,7 +336,8 @@ def game_loop():
 
                         elif event_chance == 2: 
                             rarity = random.choices((1, 2, 3), weights = [3, 2, 1], k=1)[0]
-                            print(f"[bright_green]DEBUG:[/bright_green] rarity = {rarity}")
+                            #print(f"[bright_green]DEBUG:[/bright_green] rarity = {rarity}")
+
                             if current_room == "forest":
                                 times_explored_forest += 1
                                 event = random.choice(forest_events)
