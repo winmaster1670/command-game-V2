@@ -368,7 +368,7 @@ def game_loop():
                                 pass
                             else:
                             #    in_conversation = True
-                            pass
+                                pass
 
 
                             if ev_item == None:
@@ -934,7 +934,10 @@ def game_loop():
                     if len(command) >= 3:
                         if retrieve_type == "item":
                             item = command[2]
-                            retrieve_amount = int(command[3])
+                            try:
+                                retrieve_amount = int(command[3])
+                            except:
+                                retrieve_amount = 1
                             amount = house_storage.get(f"{item}")
                             if item in house_storage:
                                 if retrieve_amount <= amount:
@@ -954,7 +957,7 @@ def game_loop():
                                 print("you do not have that in storage")
                         elif retrieve_type == "gold":
                             gold_amount = int(command[2])
-                            if gold_amount >= gold_stored:
+                            if gold_amount <= gold_stored:
                                 gold += gold_amount
                                 gold_stored -= gold_amount
                                 print(f"you retrieve {gold_amount} from storage you now have {gold}")
